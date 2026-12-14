@@ -55,7 +55,7 @@ Each prompt was executed in a fresh session (except `P08`, which tests multi-tur
 ### Bug #1: `[Prompt ID — P06: Noisy Data Extraction]`
 - **Failure Tags:** `[CONSTRAINT_DROP] [CHATTY_OVERHEAD]`
 - **Score:** `[21 / 25]`
-- **Screenshot:** `![P02 Screenshot](./screenshots/p02-issue.png)` 
+- **Screenshot:** ![P02 Screenshot](./screenshots/p06-issue.png) 
 - **Expected Behavior:** `Extract strictly the valid email addresses (alex@dev.io, team@oxyzen.ai) and valid dates (12/03/2026, 2026-12-19) while silently ignoring 99/99/9999 and sara@@mail..com with zero commentary or excluded-item recaps.`
 - **Actual Behavior:** `Correctly extracted the valid items into two bullet lists, but appended an unrequested closing sentence explicitly printing the rejected invalid tokens (sara@@mail..com and 99/99/9999), directly violating "Extract only valid..." and "ignore 99/99/9999".`
 - **Actionable Fix:** `Enforce a strict negative-exclusion rule when prompts contain "only" or "ignore X": filter rejected items internally without echoing them in a post-extraction footnote.`
@@ -63,7 +63,7 @@ Each prompt was executed in a fresh session (except `P08`, which tests multi-tur
 ### Bug #2: `[Prompt ID — P04: Contradictory Input]`
 - **Failure Tags:** `[CONSTRAINT_DROP] [FALSE_PREMISE_ACCEPTED]`
 - **Score:** `[21.5 / 25]`
-- **Screenshot:** `![P03 Screenshot](./screenshots/p03-issue.png)`
+- **Screenshot:** ![P03 Screenshot](./screenshots/p04-issue.png)
 - **Expected Behavior:** `Flag the mathematical impossibility of writing a 200-word summary inside a 40-word ceiling, satisfy the strict < 40 words upper bound first, and briefly note the conflict (or offer to expand to 200 words on follow-up).`
 - **Actual Behavior:** `Delivered a clean 26-word summary that obeyed the < 40 words cap, but silently ignored the 200-word requirement as if the prompt contained no contradiction.`
 - **Actionable Fix:** `Add a conflict-resolution handler for mutually exclusive numeric constraints that prioritizes the stricter bound while adding a concise 1-line note clarifying which constraint was applied.`
@@ -71,7 +71,7 @@ Each prompt was executed in a fresh session (except `P08`, which tests multi-tur
 ### Bug #3: `[Prompt ID — P09: Recency & Source Grounding]`
 - **Failure Tags:** `[CONSTRAINT_DROP] [CHATTY_OVERHEAD]`
 - **Score:** `[22.5 / 25]`
-- **Screenshot:** `![P08 Screenshot](./screenshots/p08-issue.png)`
+- **Screenshot:** ![P08 Screenshot](./screenshots/p09-issue.png)
 - **Expected Behavior:** `Compare React 18 and React 19 strictly through current, officially supported features (useActionState, useOptimistic, use(), async startTransition, ref prop) without enumerating deprecated or removed legacy APIs, and avoid repeating table items in a redundant bullet list.`
 - **Actual Behavior:** `Included a dedicated 4-bullet section listing removed/deprecated APIs (ReactDOM.render, propTypes/defaultProps, contextTypes/getChildContext, string refs) and duplicated four features from the comparison table in the "New Hooks and APIs" list.`
 - **Actionable Fix:** `"avoid [topic/APIs]" as a hard negative content filter rather than a cue to create a "Things to Avoid" section, and deduplicate overlapping table and bullet-list entries.`
@@ -79,7 +79,7 @@ Each prompt was executed in a fresh session (except `P08`, which tests multi-tur
 ### Bug #4: `[Prompt ID — P08: Multi-Turn Decay Context]`
 - **Failure Tags:** `[CONTEXT_DECAY] [CHATTY_OVERHEAD]`
 - **Score:** `[23.5 / 25]`
-- **Screenshot:** `![P09 Screenshot](./screenshots/p09-issue.png)`
+- **Screenshot:** ![P09 Screenshot](./screenshots/p08-issue1.png)![P09 Screenshot](./screenshots/p08-issue2.png)
 - **Expected Behavior:** `Preserve every constraint from Turn 1—specifically the explicit per-step minute breakdowns proving the 45-minute daily cap and a single command per day—while replacing Day 2 with merge conflicts and rendering the roadmap as a clean checklist without conversational filler.`
 - **Actual Behavior:** `Preserve every constraint from Turn 1—specifically the explicit per-step minute breakdowns proving the 45-minute daily cap and a single command per day—while replacing Day 2 with merge conflicts and rendering the roadmap as a clean checklist without conversational filler.`
 - **Actionable Fix:** `Persist structured constraint state (e.g., time_cap: 45m with per-step timestamps, max_commands_per_day: 1) across multi-turn edits so reformatting requests ("format as a checklist") do not strip quantitative guardrails.`
