@@ -1,5 +1,5 @@
 # AI Product Quality & UX Evaluation: Perplexity (Web)
-
+[View Part 2: Claude vs. ChatGPT Benchmark](./claude-vs-chatgpt.md)
 - **Evaluator:** Yashvi Chauhan
 - **Product & Tier Tested:** Perplexity Web (Standard Search — Free Tier)
 - **Date:** December 2026
