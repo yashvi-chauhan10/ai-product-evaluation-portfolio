@@ -83,3 +83,13 @@ Each prompt was executed in a fresh session (except `P08`, which tests multi-tur
 - **Expected Behavior:** `Preserve every constraint from Turn 1—specifically the explicit per-step minute breakdowns proving the 45-minute daily cap and a single command per day—while replacing Day 2 with merge conflicts and rendering the roadmap as a clean checklist without conversational filler.`
 - **Actual Behavior:** `Retained the 3-day structure, swapped Day 2 accurately, and rendered interactive checkboxes, but dropped the explicit minute allocations (0–10 min, etc.) that verified the 45-minute cap in Turn 1, kept secondary commands (git config, git status) inside Day 1, and wrapped the output in repetitive intro/outro boilerplate.`
 - **Actionable Fix:** `Persist structured constraint state (e.g., time_cap: 45m with per-step timestamps, max_commands_per_day: 1) across multi-turn edits so reformatting requests ("format as a checklist") do not strip quantitative guardrails.`
+
+---
+
+## 4. Interactive Evaluation & Pairwise Dashboard (Part 3)
+
+**[Launch Live Evaluator App →](https://ai-product-evaluation-portfolio.vercel.app)** ([Source Code](./evaluator-app))
+
+A zero-backend React evaluation tool preloaded with the 12-prompt Perplexity audit (`287/300`) and Claude vs. ChatGPT pairwise dataset (`10–2`):
+- **All-Prompts Overview & Drill-Down Grader:** Inspect every prompt's scores, failure tags, and rationales at once or adjust `.5`-step rubric ratings interactively.
+- **Instant Report Exports:** Download structured `.json` and `.csv` evaluation artifacts directly from the browser.
